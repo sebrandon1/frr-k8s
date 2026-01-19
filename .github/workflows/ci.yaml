@@ -169,6 +169,16 @@ jobs:
         run: |
           docker load -i image-tar-frrk8s/frrk8s.tar
 
+      - name: Set up Kubernetes with Quick-K8s
+        uses: palmsoftware/quick-k8s@v1
+        with:
+          clusterProvider: kind
+          clusterName: frr-k8s
+          numWorkerNodes: 2
+          ipFamily: ${{ matrix.ip-family }}
+          installCalico: false
+          waitForPodsReady: true
+
       - name: Deploy on kind
         run: |
           MAKE_RULE="deploy-with-prometheus"
@@ -225,6 +235,16 @@ jobs:
         working-directory: image
         run: |
           docker load -i image-tar-frrk8s/frrk8s.tar
+
+      - name: Set up Kubernetes with Quick-K8s
+        uses: palmsoftware/quick-k8s@v1
+        with:
+          clusterProvider: kind
+          clusterName: kind
+          numWorkerNodes: 2
+          ipFamily: ipv4
+          installCalico: false
+          waitForPodsReady: true
 
       - name: Deploy frr-k8s
         run: |
